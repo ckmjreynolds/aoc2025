@@ -25,6 +25,7 @@ include = [
 # M-CARGO-WORKSPACE (single-crate form): every dependency is versioned here. Keep `default-features = false`
 # and enable features explicitly. Planned dependencies stay commented out: cargo flags unused ones.
 [dependencies]
+itertools = "0.16.0"
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
