@@ -1,51 +1,81 @@
 use itertools::Itertools;
-use std::collections::HashSet;
+use wabi_tree::{OSBTreeSet, Rank};
 
-fn day05(input: &str, mut presses: usize) -> usize {
-    let mut found: HashSet<usize> = HashSet::new();
-    found.insert(0);
+fn day05(input: &str, check: bool) -> usize {
+    let mut puzzle = parse(input);
+    let mut answer = 0usize;
 
-    let buttons = input.split_ascii_whitespace().collect_vec();
+    // Merge adjacent or overlapping ranges.
+    let mut i = 0usize;
 
     loop {
-        let mut found_next = HashSet::new();
-
-        for (acc, button) in found.iter().cartesian_product(buttons.iter()) {
-            found_next.insert(*acc);
-
-            let next: usize = match *button {
-                "[7]" => acc * 10 + 7,
-                "[9]" => acc * 10 + 9,
-                "[*5]" => acc * 5,
-                "[*9]" => acc * 9,
-                "[/2]" => acc / 2,
-                "[/3]" => acc / 3,
-                "[0->5]" => acc.to_string().replace('0', "5").parse::<usize>().unwrap(),
-                "[1->9]" => acc.to_string().replace('1', "9").parse::<usize>().unwrap(),
-                "[oct]" => format!("{acc:o}").parse().unwrap(),
-                "[bksp]" => acc / 10,
-                _ => unreachable!(),
-            };
-
-            if next < 10000 {
-                found_next.insert(next);
-            }
+        if puzzle.ranges[Rank(i)].should_merge(&puzzle.ranges[Rank(i + 1)]) {
+            let lower = puzzle.ranges.remove_by_rank(i).unwrap();
+            let upper = puzzle.ranges.remove_by_rank(i).unwrap();
+            puzzle.ranges.insert(lower.merge(&upper));
+        } else {
+            i += 1;
         }
 
-        presses -= 1;
-
-        if found.len() == found_next.len() {
-            presses = 0;
-        }
-
-        found = found_next;
-
-        if presses == 0 {
+        if i > puzzle.ranges.len() - 2 {
             break;
         }
     }
 
-    found.iter().sum()
+    if check {
+        for i in puzzle.ids {
+            for r in &puzzle.ranges {
+                if (r.begin..=r.end).contains(&i) {
+                    answer += 1;
+                    break;
+                }
+            }
+        }
+    } else {
+        for r in &puzzle.ranges {
+            answer += r.end - r.begin + 1;
+        }
+    }
+
+    answer
+}
+
+struct Puzzle {
+    ranges: OSBTreeSet<Span>,
+    ids: Vec<usize>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct Span {
+    begin: usize,
+    end: usize,
+}
+
+impl Span {
+    fn should_merge(&self, next: &Span) -> bool {
+        (self.begin..=self.end).contains(&next.begin) || (self.end + 1 == next.begin)
+    }
+
+    fn merge(&self, next: &Span) -> Span {
+        Span { begin: self.begin, end: next.end.max(self.end) }
+    }
+}
+
+fn parse(input: &str) -> Puzzle {
+    let components = input.split("\n\n").collect_vec();
+
+    let ranges = components[0]
+        .split_ascii_whitespace()
+        .map(|v| {
+            let ranges = v.split('-').collect_vec();
+            Span { begin: ranges[0].parse::<usize>().unwrap(), end: ranges[1].parse::<usize>().unwrap() }
+        })
+        .sorted()
+        .collect_vec();
+
+    let ids = components[1].split_ascii_whitespace().map(|v| v.parse::<usize>().unwrap()).collect_vec();
+
+    Puzzle { ranges: OSBTreeSet::from_iter(ranges), ids }
 }
 
 #[cfg(test)]
@@ -56,29 +86,29 @@ mod tests {
 
     #[test]
     #[ignore = "Day05 done."]
-    fn test_day05_part1_sample() {
+    fn day05_part1_example() {
         const INPUT: &str = include_str!("../data/day05_example.txt");
-        assert_eq!(day05(INPUT, 3), 4_268);
+        assert_eq!(day05(INPUT, true), 3);
     }
 
     #[test]
     #[ignore = "Day05 done."]
-    fn test_day05_part1() {
+    fn day05_part1() {
         const INPUT: &str = include_str!("../data/day05_input.txt");
-        assert_eq!(day05(INPUT, 3), 25_836);
+        assert_eq!(day05(INPUT, true), 775);
     }
 
     #[test]
     #[ignore = "Day05 done."]
-    fn test_day05_part2_sample() {
+    fn day05_part2_example() {
         const INPUT: &str = include_str!("../data/day05_example.txt");
-        assert_eq!(day05(INPUT, 100), 35_332_647);
+        assert_eq!(day05(INPUT, false), 14);
     }
 
     #[test]
     #[ignore = "Day05 done."]
-    fn test_day05_part2() {
+    fn day05_part2() {
         const INPUT: &str = include_str!("../data/day05_input.txt");
-        assert_eq!(day05(INPUT, 100), 38_417_765);
+        assert_eq!(day05(INPUT, false), 350_684_792_662_845);
     }
 }

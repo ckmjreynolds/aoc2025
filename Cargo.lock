@@ -9,6 +9,7 @@ dependencies = [
  "itertools",
  "pretty_assertions",
  "proptest",
+ "wabi_tree",
 ]
 
 [[package]]
@@ -376,6 +377,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "smallvec"
+version = "1.16.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+
+[[package]]
 name = "syn"
 version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -440,6 +447,15 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "wabi_tree"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f675422a2bcbffed9929b2c5bc1b0e9971c20930bc7a50cb7b3b78bae4465f90"
+dependencies = [
+ "smallvec",
+]
 
 [[package]]
 name = "wait-timeout"
