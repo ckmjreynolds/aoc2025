@@ -27,8 +27,8 @@ fn day04(input: &str, recursive: bool) -> usize {
 }
 
 fn is_available(diagram: &[Vec<u8>], y: usize, x: usize, recursive: bool) -> bool {
-    if diagram[y][x] == b'@' {
-        diagram
+    diagram[y][x] == b'@'
+        && diagram
             .iter()
             .take(y + 2)
             .skip(y.saturating_sub(1))
@@ -36,9 +36,6 @@ fn is_available(diagram: &[Vec<u8>], y: usize, x: usize, recursive: bool) -> boo
             .filter(|&&cell| cell == b'@' || (!recursive && cell == b'x'))
             .count()
             < 5
-    } else {
-        false
-    }
 }
 
 // fn print_diagram(diagram: &[Vec<u8>]) {
