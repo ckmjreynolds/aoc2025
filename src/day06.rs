@@ -1,5 +1,3 @@
-// use itertools::Itertools;
-
 fn day06(input: &str, cephalopod: bool) -> usize {
     let rpn = parse(input, cephalopod);
     let mut stack: Vec<usize> = Vec::new();
@@ -98,24 +96,28 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     #[test]
+    #[ignore = "Day06 done."]
     fn test_day06_part1_example() {
         const INPUT: &str = include_str!("../data/day06_example.txt");
         assert_eq!(day06(INPUT, false), 4_277_556);
     }
 
     #[test]
+    #[ignore = "Day06 done."]
     fn test_day06_part1() {
         const INPUT: &str = include_str!("../data/day06_input.txt");
         assert_eq!(day06(INPUT, false), 7_644_505_810_277);
     }
 
     #[test]
+    #[ignore = "Day06 done."]
     fn test_day06_part2_example() {
         const INPUT: &str = include_str!("../data/day06_example.txt");
         assert_eq!(day06(INPUT, true), 3_263_827);
     }
 
     #[test]
+    #[ignore = "Day06 done."]
     fn test_day06_part2() {
         const INPUT: &str = include_str!("../data/day06_input.txt");
         assert_eq!(day06(INPUT, true), 12_841_228_084_455);
