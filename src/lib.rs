@@ -14,3 +14,5 @@ mod day05;
 mod day06;
 #[cfg_attr(not(test), expect(dead_code, reason = "Puzzle site."))]
 mod day07;
+#[cfg_attr(not(test), expect(dead_code, reason = "Puzzle site."))]
+mod day08;
