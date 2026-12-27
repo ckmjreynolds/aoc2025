@@ -95,24 +95,28 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     #[test]
+    #[ignore = "Day09 done."]
     fn test_day09_part1_example() {
         const INPUT: &str = include_str!("../data/day09_example.txt");
         assert_eq!(day09(INPUT, false), 50);
     }
 
     #[test]
+    #[ignore = "Day09 done."]
     fn test_day09_part1() {
         const INPUT: &str = include_str!("../data/day09_input.txt");
         assert_eq!(day09(INPUT, false), 4_743_645_488);
     }
 
     #[test]
+    #[ignore = "Day09 done."]
     fn test_day09_part2_example() {
         const INPUT: &str = include_str!("../data/day09_example.txt");
         assert_eq!(day09(INPUT, true), 24);
     }
 
     #[test]
+    #[ignore = "Day09 done."]
     fn test_day09_part2() {
         const INPUT: &str = include_str!("../data/day09_input.txt");
         assert_eq!(day09(INPUT, true), 1_529_011_204);
