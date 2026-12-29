@@ -25,7 +25,6 @@ include = [
 # M-CARGO-WORKSPACE (single-crate form): every dependency is versioned here. Keep `default-features = false`
 # and enable features explicitly. Planned dependencies stay commented out: cargo flags unused ones.
 [dependencies]
-# cached = "4.2.0"
 itertools = "0.16.0"
 wabi_tree = "0.2.0"
 
