@@ -231,14 +231,16 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     #[test]
+    #[ignore = "Day12 done."]
     fn test_day12_example() {
-        const INPUT: &str = include_str!("../data/day12_example.txt");
-        assert_eq!(day12(INPUT), 2);
+        let input = std::fs::read_to_string("data/day12_example.txt").unwrap();
+        assert_eq!(day12(&input), 2);
     }
 
     #[test]
+    #[ignore = "Day12 done."]
     fn test_day12() {
-        const INPUT: &str = include_str!("../data/day12_input.txt");
-        assert_eq!(day12(INPUT), 457);
+        let input = std::fs::read_to_string("data/day12_input.txt").unwrap();
+        assert_eq!(day12(&input), 457);
     }
 }

@@ -54,28 +54,28 @@ mod tests {
     #[test]
     #[ignore = "Day04 done."]
     fn test_day04_part1_example() {
-        const INPUT: &str = include_str!("../data/day04_example.txt");
-        assert_eq!(day04(INPUT, false), 13);
+        let input = std::fs::read_to_string("data/day04_example.txt").unwrap();
+        assert_eq!(day04(&input, false), 13);
     }
 
     #[test]
     #[ignore = "Day04 done."]
     fn test_day04_part1() {
-        const INPUT: &str = include_str!("../data/day04_input.txt");
-        assert_eq!(day04(INPUT, false), 1587);
+        let input = std::fs::read_to_string("data/day04_input.txt").unwrap();
+        assert_eq!(day04(&input, false), 1587);
     }
 
     #[test]
     #[ignore = "Day04 done."]
     fn test_day04_part2_example() {
-        const INPUT: &str = include_str!("../data/day04_example.txt");
-        assert_eq!(day04(INPUT, true), 43);
+        let input = std::fs::read_to_string("data/day04_example.txt").unwrap();
+        assert_eq!(day04(&input, true), 43);
     }
 
     #[test]
     #[ignore = "Day04 done."]
     fn test_day04_part2() {
-        const INPUT: &str = include_str!("../data/day04_input.txt");
-        assert_eq!(day04(INPUT, true), 8946);
+        let input = std::fs::read_to_string("data/day04_input.txt").unwrap();
+        assert_eq!(day04(&input, true), 8946);
     }
 }
